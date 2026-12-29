@@ -21,7 +21,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node import.mjs && node build.mjs
+      - run: node import.mjs
+      - name: Encode lightweight copies for daily collages
+        run: |
+          if command -v convert >/dev/null; then
+            for f in wardrobe/{shirts,pants,coats,shoes}/*; do
+              [[ -f "$f" && "$f" =~ \.(png|jpg|jpeg|webp)$ ]] || continue
+              mkdir -p ".previews/$(dirname "$f")"
+              convert "$f" -thumbnail '800x1000>' -quality 87 ".previews/$f.jpg" || rm -f ".previews/$f.jpg"
+            done
+          fi
+      - run: node build.mjs
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

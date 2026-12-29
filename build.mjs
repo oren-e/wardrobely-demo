@@ -6,12 +6,14 @@ const images=dir=>fs.readdirSync(dir,{withFileTypes:true}).filter(i=>i.isFile()&
 const url=file=>file.split('/').map(encodeURIComponent).join('/');
 const day=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Jerusalem'});
 function embed(file,x,y,w,h){
+ const preview='.previews/'+file+'.jpg';
+ if(fs.existsSync(preview))file=preview;
  const type=path.extname(file).slice(1).toLowerCase().replace(/^jpg$/,'jpeg');
  return '<image x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" href="data:image/'+type+';base64,'+fs.readFileSync(file,'base64')+'"/>';
 }
 function collage(items){
- let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000"><rect width="800" height="1000" fill="#f2f7fd"/>';
- const boxes=[[20,20,390,500],[430,20,350,690],[425,730,355,245],[20,540,390,435]];
+ let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000"><rect width="800" height="1000" fill="#ffffff"/>';
+ const boxes=items.length===3?[[15,45,414,518],[436,40,350,920],[72,580,300,375]]:[[20,20,390,500],[430,20,350,690],[425,730,355,245],[20,540,390,435]];
 
  items.forEach((item,i)=>s+=embed(decodeURIComponent(item.src),...boxes[i]));
  return s+'</svg>';
