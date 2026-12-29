@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wardrobely · הארון שלי</title>
+<link rel="stylesheet" href="style.css">
+<header><div><strong dir="ltr">Wardrobely<span>.</span></strong>
+<nav><button>הלוק היומי</button><button>ארכיון לוקים</button><button>הפריטים שלי</button></nav>
+<span class="logo"><svg viewBox="0 0 64 48"><path d="M25 10a7 7 0 1 1 7 7v4L5 37q-4 5 3 5h48q7 0 3-5L32 21"/></svg></span></div></header>
+<main><div class="bar"><h1></h1><time></time><input type="date" aria-label="בחירת תאריך" hidden></div>
+<div id="filters"></div><div id="view"></div>
+<form hidden><h2>הוספת פריט לארון</h2><select aria-label="סוג הפריט"></select>
+<input name="desc" required maxlength="60" placeholder="תיאור קצר, למשל חולצה כחולה" aria-label="תיאור קצר">
+<input type="file" required accept="image/jpeg,image/png,image/webp" aria-label="תמונה">
+<button class="primary">שמירת הפריט</button><output></output></form>
+<section id="private" hidden><h2>תמונת גוף פרטית</h2><p>התמונה תישמר במחשב הזה בלבד ותוצג לצד הפריטים בכל לוק.</p><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-label="בחירת תמונת גוף פרטית"><span role="status"></span></section><footer>Wardrobely &nbsp; / &nbsp; הארון האישי שלי</footer></main>
+<script src="data.js"></script><script src="app.js"></script></html>
